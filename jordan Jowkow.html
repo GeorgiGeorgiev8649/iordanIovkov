@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Йордан Йовков - Майсторът на българския разказ</title>
+    <style>
+ 
+        :root {
+            --primary-color: #4a3b32; /* Топло кафяво, напомнящо за стара хартия и традиции */
+            --secondary-color: #8c725e;
+            --light-bg: #fdfbf7; /* Мек, кремав фон */
+            --text-color: #2b2b2b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+ 
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d1bfa7;
+        }
+
+ 
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 600px;
+            color: #e0d5c1;
+        }
+
+ 
+        section {
+            padding: 100px 20px 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+        }
+
+ 
+        .bio-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .bio-text {
+            flex: 2;
+            min-width: 300px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .bio-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .bio-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: 5px solid var(--white);
+        }
+
+        /* Творчество */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+ 
+        .quotes-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .quote-box {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-box p {
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .quote-box span {
+            font-size: 1.1rem;
+            color: #d1bfa7;
+        }
+
+    
+        footer {
+            background-color: #1e1713;
+            color: #8c827a;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+   
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            nav { flex-direction: column; }
+            nav ul { margin-top: 15px; }
+            section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <nav>
+            <div class="logo">Йордан Йовков</div>
+            <ul>
+                <li><a href="#home">Начало</a></li>
+                <li><a href="#bio">Биография</a></li>
+                <li><a href="#books">Творчество</a></li>
+                <li><a href="#quotes">Мъдрост</a></li>
+            </ul>
+        </nav>
+    </header>
+
+ 
+    <div class="hero" id="home">
+        <h1>Йордан Йовков</h1>
+        <p>„Красотата ще спаси света... и добротата ще го крепи.“</p>
+    </div>
+ 
+    <section id="bio">
+        <h2>Биография</h2>
+        <div class="bio-content">
+            <div class="bio-text">
+                <p><strong>Йордан Стефанов Йовков</strong> (1880 – 1937) е един из най-големите български писатели хуманисти, майстор на късия разказ и драматург. Роден е в Жеравна, но животът му е тясно свързан с Добруджа, която се превръща в основно вдъхновение за неговото творчество.</p>
+                <br>
+                <p>Участва в трите войни за национално обединение (Балканската, Междусъюзническата и Първата световна война), като преживяното на фронта оставя дълбок отпечатък върху ранното му творчество. Йовков е писател, който търси хармонията, красотата и моралната чистота у човека, дори в най-мрачните времена.</p>
+            </div>
+            <div class="bio-content">
+                <!-- Замени този линк с реална снимка на Йовков, ако имаш такава -->
+                <div class="bio-image">
+                    <img src="BASA-2128K-1-251-2-Yordan_Yovkov.jpg" alt="Йордан Йовков">
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section id="books">
+        <h2>Значими Произведения</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <h3>„Старопланински легенди“ (1927)</h3>
+                <p>Сборник с разкази, възпяващ силата, мъжеството, любовта и хайдушкия дух. Включва шедьоври като „Шибил“ и „Индже“.</p>
+            </div>
+            <div class="book-card">
+                <h3>„Вечери в Антимовския хан“ (1928)</h3>
+                <p>Цикъл от разкази, в чийто център е образът на Сарандовица и хана, символ на изчезващата красота и стария свят.</p>
+            </div>
+            <div class="book-card">
+                <h3>„Ако можеха да говорят“ (1936)</h3>
+                <p>Уникално произведение в българската литература, в което главни герои са животните във фермата, описани с огромна любов и състрадание.</p>
+            </div>
+            <div class="book-card">
+                <h3>„Албена“ и „Серафим“</h3>
+                <p>Емблематични разкази, изследващи силата на женската хубост и чистата, безкористна човешка доброта.</p>
+            </div>
+        </div>
+    </section>
+
+ 
+    <div class="quotes-section" id="quotes">
+        <div class="quote-box">
+            <p>„Винаги съм бил наклонен да вярвам на хората, да виждам у тях преди всичко доброто.“</p>
+            <span>— Йордан Йовков</span>
+        </div>
+    </div>
+
+    <!-- Футър -->
+    <footer>
+        <p>&copy; 2026 Сайт за Йордан Йовков. Създаден с образователна цел.</p>
+    </footer>
+
+</body>
+</html>
